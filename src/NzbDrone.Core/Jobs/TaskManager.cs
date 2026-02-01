@@ -67,7 +67,7 @@ namespace NzbDrone.Core.Jobs
                 {
                     new ScheduledTask
                     {
-                        Interval = 1,
+                        Interval = 7,  // Modified from 1 to 7 minutes for rsync delay
                         TypeName = typeof(RefreshMonitoredDownloadsCommand).FullName,
                         Priority = CommandPriority.High
                     },
@@ -124,6 +124,12 @@ namespace NzbDrone.Core.Jobs
                     {
                         Interval = GetRssSyncInterval(),
                         TypeName = typeof(RssSyncCommand).FullName
+                    },
+
+                    new ScheduledTask
+                    {
+                        Interval = 30,  // Retry failed imports every 30 minutes
+                        TypeName = typeof(RetryFailedImportsCommand).FullName
                     }
                 };
 
